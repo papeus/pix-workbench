@@ -1,0 +1,57 @@
+#include "pix/core/Application.hpp"
+
+#include <Arduino.h>
+
+namespace pix::core
+{
+
+namespace
+{
+constexpr uint32_t kSerialBaudRate = 115200;
+constexpr uint32_t kStartupDelayMs = 500;
+constexpr uint32_t kHeartbeatIntervalMs = 1000;
+
+uint32_t lastHeartbeatTimeMs = 0;
+} // namespace
+
+void Application::begin()
+{
+    Serial.begin(kSerialBaudRate);
+    delay(kStartupDelayMs);
+
+    Serial.println();
+    Serial.println("================================");
+    Serial.println("PIX Workbench");
+    Serial.println("Project skeleton build");
+    Serial.println("================================");
+
+    printSystemInformation();
+}
+
+void Application::update()
+{
+    const uint32_t currentTimeMs = millis();
+
+    if (currentTimeMs - lastHeartbeatTimeMs < kHeartbeatIntervalMs)
+    {
+        return;
+    }
+
+    lastHeartbeatTimeMs = currentTimeMs;
+
+    Serial.printf(
+        "PIX heartbeat | uptime: %lu ms | free heap: %u bytes\n",
+        static_cast<unsigned long>(currentTimeMs),
+        ESP.getFreeHeap());
+}
+
+void Application::printSystemInformation()
+{
+    Serial.printf("Chip model: %s\n", ESP.getChipModel());
+    Serial.printf("Chip revision: %u\n", ESP.getChipRevision());
+    Serial.printf("CPU frequency: %u MHz\n", ESP.getCpuFreqMHz());
+    Serial.printf("Flash size: %u bytes\n", ESP.getFlashChipSize());
+    Serial.printf("Free heap: %u bytes\n", ESP.getFreeHeap());
+}
+
+} // namespace pix::core
