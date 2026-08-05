@@ -1,2 +1,21 @@
-# Auto detect text files and perform LF normalization
+# Normalize line endings
 * text=auto
+
+# C/C++
+*.c text
+*.cpp text
+*.h text
+*.hpp text
+
+# Markdown
+*.md text
+
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.svg text
+
+# Fonts
+*.ttf binary
+*.otf binary
