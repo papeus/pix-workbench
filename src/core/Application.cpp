@@ -22,10 +22,21 @@ void Application::begin()
     Serial.println();
     Serial.println("================================");
     Serial.println("PIX Workbench");
-    Serial.println("Project skeleton build");
+    Serial.println("Display Foundation build");
     Serial.println("================================");
 
     printSystemInformation();
+
+    if (!display_.begin())
+    {
+        Serial.println("Display bring-up aborted");
+        return;
+    }
+
+    display_.runColorTest();
+    display_.showBringupScreen();
+
+    Serial.println("Display bring-up completed");
 }
 
 void Application::update()
