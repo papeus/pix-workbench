@@ -2,39 +2,60 @@
 
 #include "pix/boards/ESP32_2432S028_ST7789.hpp"
 
+#include <cstdint>
+
 namespace pix::hal
 {
 
 /**
- * @brief High-level display interface used by the PIX application.
+ * @brief High-level display interface for PIX firmware.
  *
- * This class hides the concrete LovyanGFX board configuration from the
- * application core. Application code should use pix::hal::Display instead
- * of accessing LovyanGFX directly.
+ * This class is the first display HAL layer in the project.
+ * Application code should use this class instead of accessing LovyanGFX
+ * directly.
+ *
+ * Important:
+ * This HAL intentionally keeps the public API small. More advanced drawing
+ * will be handled by LVGL in future milestones.
  */
 class Display
 {
 public:
     /**
-     * @brief Initialize the LCD display and backlight.
+     * @brief Initialize the display controller and backlight.
      *
-     * @return true if the display was initialized successfully.
-     * @return false if LovyanGFX reported initialization failure.
+     * @return true when the display was initialized correctly.
+     * @return false when LovyanGFX initialization failed.
      */
     bool begin();
 
     /**
-     * @brief Run a simple full-screen color test.
+     * @brief Return current logical display width.
      *
-     * This is used during hardware bring-up to verify that the whole display
-     * area is updated correctly and that no ghosting artifacts remain.
+     * Width depends on selected display rotation.
+     */
+    int32_t width();
+
+    /**
+     * @brief Return current logical display height.
+     *
+     * Height depends on selected display rotation.
+     */
+    int32_t height();
+
+    /**
+     * @brief Run a full-screen RGB color validation test.
+     *
+     * This test should show full red, green, blue, white and black screens.
+     * It is kept during development to verify that the display configuration
+     * still works correctly after refactoring.
      */
     void runColorTest();
 
     /**
-     * @brief Draw the PIX display bring-up screen.
+     * @brief Draw the PIX splash screen.
      */
-    void showBringupScreen();
+    void showSplashScreen();
 
 private:
     pix::boards::ESP32_2432S028_ST7789 display_;
