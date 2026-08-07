@@ -11,6 +11,10 @@ constexpr uint32_t kSerialBaudRate = 115200;
 constexpr uint32_t kStartupDelayMs = 500;
 constexpr uint32_t kHeartbeatIntervalMs = 1000;
 
+// Keep enabled during display development.
+// Later this will be disabled for normal product-like startup.
+constexpr bool kRunDisplayColorTestOnBoot = true;
+
 uint32_t lastHeartbeatTimeMs = 0;
 } // namespace
 
@@ -22,21 +26,25 @@ void Application::begin()
     Serial.println();
     Serial.println("================================");
     Serial.println("PIX Workbench");
-    Serial.println("Display Foundation build");
+    Serial.println("Display HAL Cleanup build");
     Serial.println("================================");
 
     printSystemInformation();
 
     if (!display_.begin())
     {
-        Serial.println("Display bring-up aborted");
+        Serial.println("Display initialization failed");
         return;
     }
 
-    display_.runColorTest();
-    display_.showBringupScreen();
+    if (kRunDisplayColorTestOnBoot)
+    {
+        display_.runColorTest();
+    }
 
-    Serial.println("Display bring-up completed");
+    display_.showSplashScreen();
+
+    Serial.println("Display HAL cleanup completed");
 }
 
 void Application::update()
