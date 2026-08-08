@@ -10,12 +10,15 @@ namespace
 constexpr uint32_t kSerialBaudRate = 115200;
 constexpr uint32_t kStartupDelayMs = 500;
 constexpr uint32_t kHeartbeatIntervalMs = 1000;
+constexpr uint32_t kTouchLogIntervalMs = 150;
 
 // Keep enabled during display development.
 // Later this will be disabled for normal product-like startup.
 constexpr bool kRunDisplayColorTestOnBoot = true;
 
 uint32_t lastHeartbeatTimeMs = 0;
+uint32_t lastTouchLogTimeMs = 0;
+
 } // namespace
 
 void Application::begin()
@@ -51,17 +54,30 @@ void Application::update()
 {
     const uint32_t currentTimeMs = millis();
 
-    if (currentTimeMs - lastHeartbeatTimeMs < kHeartbeatIntervalMs)
+    pix::hal::TouchPoint touchPoint;
+
+    if (display_.readTouch(touchPoint))
     {
-        return;
+        if (currentTimeMs - lastTouchLogTimeMs >= kTouchLogIntervalMs)
+        {
+            lastTouchLogTimeMs = currentTimeMs;
+
+            Serial.printf(
+                "Touch: x=%ld y=%ld\n",
+                static_cast<long>(touchPoint.x),
+                static_cast<long>(touchPoint.y));
+        }
     }
 
-    lastHeartbeatTimeMs = currentTimeMs;
+    if (currentTimeMs - lastHeartbeatTimeMs >= kHeartbeatIntervalMs)
+    {
+        lastHeartbeatTimeMs = currentTimeMs;
 
-    Serial.printf(
-        "PIX heartbeat | uptime: %lu ms | free heap: %u bytes\n",
-        static_cast<unsigned long>(currentTimeMs),
-        ESP.getFreeHeap());
+        Serial.printf(
+            "PIX heartbeat | uptime: %lu ms | free heap: %u bytes\n",
+            static_cast<unsigned long>(currentTimeMs),
+            ESP.getFreeHeap());
+    }
 }
 
 void Application::printSystemInformation()

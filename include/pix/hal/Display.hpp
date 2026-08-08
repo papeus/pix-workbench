@@ -18,6 +18,13 @@ namespace pix::hal
  * This HAL intentionally keeps the public API small. More advanced drawing
  * will be handled by LVGL in future milestones.
  */
+
+struct TouchPoint
+{
+    int32_t x = 0;
+    int32_t y = 0;
+};
+
 class Display
 {
 public:
@@ -42,6 +49,16 @@ public:
      * Height depends on selected display rotation.
      */
     int32_t height();
+
+        /**
+     * @brief Read current touch position.
+     *
+     * @param point Output touch coordinates.
+     *
+     * @return true when the screen is currently touched.
+     * @return false when no touch is detected.
+     */
+    bool readTouch(TouchPoint& point);
 
     /**
      * @brief Run a full-screen RGB color validation test.

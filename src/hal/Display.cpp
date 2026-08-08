@@ -48,6 +48,22 @@ int32_t Display::height()
     return display_.height();
 }
 
+bool Display::readTouch(TouchPoint& point)
+{
+    uint_fast16_t x = 0;
+    uint_fast16_t y = 0;
+
+    if (!display_.getTouch(&x, &y))
+    {
+        return false;
+    }
+
+    point.x = static_cast<int32_t>(x);
+    point.y = static_cast<int32_t>(y);
+
+    return true;
+}
+
 void Display::runColorTest()
 {
     constexpr uint32_t kDelayMs = 700;
