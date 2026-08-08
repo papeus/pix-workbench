@@ -64,6 +64,30 @@ bool Display::readTouch(TouchPoint& point)
     return true;
 }
 
+void Display::drawTouchMarker(const TouchPoint& point)
+{
+    constexpr int32_t kMarkerRadius = 3;
+    constexpr int32_t kMarkerLineLength = 7;
+
+    // Draw a small crosshair marker. It intentionally stays on the screen,
+    // because this makes touch mapping easier to verify during bring-up.
+    display_.fillCircle(point.x, point.y, kMarkerRadius, TFT_YELLOW);
+
+    display_.drawLine(
+        point.x - kMarkerLineLength,
+        point.y,
+        point.x + kMarkerLineLength,
+        point.y,
+        TFT_WHITE);
+
+    display_.drawLine(
+        point.x,
+        point.y - kMarkerLineLength,
+        point.x,
+        point.y + kMarkerLineLength,
+        TFT_WHITE);
+}
+
 void Display::runColorTest()
 {
     constexpr uint32_t kDelayMs = 700;

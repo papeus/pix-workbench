@@ -12,6 +12,8 @@ constexpr uint32_t kStartupDelayMs = 500;
 constexpr uint32_t kHeartbeatIntervalMs = 1000;
 constexpr uint32_t kTouchLogIntervalMs = 150;
 
+constexpr bool kDrawTouchMarkers = true;
+
 // Keep enabled during display development.
 // Later this will be disabled for normal product-like startup.
 constexpr bool kRunDisplayColorTestOnBoot = true;
@@ -56,18 +58,23 @@ void Application::update()
 
     pix::hal::TouchPoint touchPoint;
 
-    if (display_.readTouch(touchPoint))
+if (display_.readTouch(touchPoint))
+{
+    if (currentTimeMs - lastTouchLogTimeMs >= kTouchLogIntervalMs)
     {
-        if (currentTimeMs - lastTouchLogTimeMs >= kTouchLogIntervalMs)
-        {
-            lastTouchLogTimeMs = currentTimeMs;
+        lastTouchLogTimeMs = currentTimeMs;
 
-            Serial.printf(
-                "Touch: x=%ld y=%ld\n",
-                static_cast<long>(touchPoint.x),
-                static_cast<long>(touchPoint.y));
+        Serial.printf(
+            "Touch: x=%ld y=%ld\n",
+            static_cast<long>(touchPoint.x),
+            static_cast<long>(touchPoint.y));
+
+        if (kDrawTouchMarkers)
+        {
+            display_.drawTouchMarker(touchPoint);
         }
     }
+}
 
     if (currentTimeMs - lastHeartbeatTimeMs >= kHeartbeatIntervalMs)
     {

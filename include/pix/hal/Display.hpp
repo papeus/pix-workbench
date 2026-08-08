@@ -67,6 +67,15 @@ public:
      * It is kept during development to verify that the display configuration
      * still works correctly after refactoring.
      */
+    
+        /**
+     * @brief Draw a small marker at the selected touch position.
+     *
+     * This helper is used only for touch bring-up diagnostics.
+     */
+    void drawTouchMarker(const TouchPoint& point);
+    
+    
     void runColorTest();
 
     /**
