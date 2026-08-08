@@ -21,6 +21,8 @@ public:
         configureBus();
         configurePanel();
         configureBacklight();
+        configureTouch();
+
 
         setPanel(&panel_);
     }
@@ -101,9 +103,39 @@ private:
         panel_.setLight(&backlight_);
     }
 
+    void configureTouch()
+{
+    auto cfg = touch_.config();
+
+    // CYD 2.8 commonly uses a separate SPI bus for the XPT2046 touch controller.
+    // These pins match the typical ESP32_2432S028 touch wiring.
+    cfg.spi_host = VSPI_HOST;
+    cfg.freq = 1000000;
+
+    cfg.pin_sclk = 25;
+    cfg.pin_mosi = 32;
+    cfg.pin_miso = 39;
+    cfg.pin_cs = 33;
+    cfg.pin_int = 36;
+
+    // Initial raw calibration range.
+    // We will verify and adjust these values during the touch bring-up test.
+    cfg.x_min = 3900;
+    cfg.x_max = 200;
+    cfg.y_min = 200;
+    cfg.y_max = 3900;
+
+    cfg.bus_shared = false;
+    cfg.offset_rotation = 0;
+
+    touch_.config(cfg);
+    panel_.setTouch(&touch_);
+}
+
     lgfx::Bus_SPI bus_;
     lgfx::Panel_ST7789 panel_;
     lgfx::Light_PWM backlight_;
+    lgfx::Touch_XPT2046 touch_;
 };
 
 } // namespace pix::boards
