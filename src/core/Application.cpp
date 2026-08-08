@@ -16,7 +16,7 @@ constexpr bool kDrawTouchMarkers = true;
 
 // Keep enabled during display development.
 // Later this will be disabled for normal product-like startup.
-constexpr bool kRunDisplayColorTestOnBoot = true;
+constexpr bool kRunDisplayColorTestOnBoot = false;
 
 uint32_t lastHeartbeatTimeMs = 0;
 uint32_t lastTouchLogTimeMs = 0;
