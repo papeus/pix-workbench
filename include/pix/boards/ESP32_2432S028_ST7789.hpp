@@ -120,8 +120,8 @@ private:
 
     // Initial raw calibration range.
     // We will verify and adjust these values during the touch bring-up test.
-    cfg.x_min = 200;
-    cfg.x_max = 3900;
+    cfg.x_min = 3900;
+    cfg.x_max = 200;
     cfg.y_min = 200;
     cfg.y_max = 3900;
 
