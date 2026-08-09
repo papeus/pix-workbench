@@ -1,5 +1,7 @@
 #pragma once
 
+#include "pix/ui/screens/HomeScreen.hpp"
+
 #include <cstdint>
 
 #include <lvgl.h>
@@ -22,6 +24,9 @@ namespace pix::ui
  * - display buffer,
  * - display flush callback,
  * - touch input callback.
+ *
+ * Screen layout is intentionally delegated to screen classes such as
+ * HomeScreen.
  */
 class Gui
 {
@@ -60,21 +65,16 @@ private:
         lv_indev_drv_t* driver,
         lv_indev_data_t* data);
 
-    static void buttonEventCallback(lv_event_t* event);
-
     void flushDisplay(
         const lv_area_t* area,
         lv_color_t* colorMap);
 
     void readTouch(lv_indev_data_t* data);
 
-    void createTestScreen();
-
-    void handleButtonClicked();
+    void loadInitialScreen();
 
     bool initialized_ = false;
     uint32_t lastTickTimeMs_ = 0;
-    uint32_t buttonPressCount_ = 0;
 
     pix::hal::Display* display_ = nullptr;
 
@@ -87,7 +87,7 @@ private:
     lv_color_t drawBuffer1_[kDrawBufferPixels];
     lv_color_t drawBuffer2_[kDrawBufferPixels];
 
-    lv_obj_t* statusLabel_ = nullptr;
+    pix::ui::screens::HomeScreen homeScreen_;
 };
 
 } // namespace pix::ui
