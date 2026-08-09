@@ -49,32 +49,36 @@ void Application::begin()
 
     display_.showSplashScreen();
 
-    Serial.println("Display HAL cleanup completed");
+    gui_.begin();
+
+    Serial.println("LVGL runtime started");
 }
 
 void Application::update()
 {
     const uint32_t currentTimeMs = millis();
 
+    gui_.update();
+
     pix::hal::TouchPoint touchPoint;
 
-if (display_.readTouch(touchPoint))
-{
-    if (currentTimeMs - lastTouchLogTimeMs >= kTouchLogIntervalMs)
+    if (display_.readTouch(touchPoint))
     {
-        lastTouchLogTimeMs = currentTimeMs;
-
-        Serial.printf(
-            "Touch: x=%ld y=%ld\n",
-            static_cast<long>(touchPoint.x),
-            static_cast<long>(touchPoint.y));
-
-        if (kDrawTouchMarkers)
+        if (currentTimeMs - lastTouchLogTimeMs >= kTouchLogIntervalMs)
         {
-            display_.drawTouchMarker(touchPoint);
+            lastTouchLogTimeMs = currentTimeMs;
+
+            Serial.printf(
+                "Touch: x=%ld y=%ld\n",
+                static_cast<long>(touchPoint.x),
+                static_cast<long>(touchPoint.y));
+
+            if (kDrawTouchMarkers)
+            {
+                display_.drawTouchMarker(touchPoint);
+            }
         }
     }
-}
 
     if (currentTimeMs - lastHeartbeatTimeMs >= kHeartbeatIntervalMs)
     {
