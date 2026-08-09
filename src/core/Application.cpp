@@ -12,7 +12,7 @@ constexpr uint32_t kStartupDelayMs = 500;
 constexpr uint32_t kHeartbeatIntervalMs = 1000;
 constexpr uint32_t kTouchLogIntervalMs = 150;
 
-constexpr bool kDrawTouchMarkers = true;
+constexpr bool kDrawTouchMarkers = false;
 
 // Keep enabled during display development.
 // Later this will be disabled for normal product-like startup.
@@ -49,7 +49,7 @@ void Application::begin()
 
     display_.showSplashScreen();
 
-    gui_.begin();
+    gui_.begin(display_);
 
     Serial.println("LVGL runtime started");
 }
