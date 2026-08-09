@@ -15,11 +15,11 @@ constexpr const char* kProjectName = "PIX Workbench";
  *
  * The "-dev" suffix means this is not a stable release yet.
  */
-constexpr const char* kFirmwareVersion = "0.6.0-dev";
+constexpr const char* kFirmwareVersion = "0.7.0-dev";
 
 /**
  * @brief Current development milestone.
  */
-constexpr const char* kMilestoneName = "M06 LVGL Integration";
+constexpr const char* kMilestoneName = "M07 Home Screen Foundation";
 
 } // namespace pix::config
