@@ -1,5 +1,6 @@
 #include "pix/ui/Gui.hpp"
 
+#include "pix/config/Version.hpp"
 #include "pix/hal/Display.hpp"
 
 #include <Arduino.h>
@@ -173,19 +174,29 @@ void Gui::createTestScreen()
     lv_obj_set_style_bg_opa(screen, LV_OPA_COVER, LV_PART_MAIN);
 
     lv_obj_t* title = lv_label_create(screen);
-    lv_label_set_text(title, "PIX Workbench");
+    lv_label_set_text(title, pix::config::kProjectName);
     lv_obj_set_style_text_color(title, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_set_style_text_font(title, &lv_font_montserrat_16, LV_PART_MAIN);
-    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 35);
+    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 28);
+
+    lv_obj_t* version = lv_label_create(screen);
+    lv_label_set_text(version, pix::config::kFirmwareVersion);
+    lv_obj_set_style_text_color(version, lv_color_hex(0xAAB7C4), LV_PART_MAIN);
+    lv_obj_align(version, LV_ALIGN_TOP_MID, 0, 55);
+
+    lv_obj_t* milestone = lv_label_create(screen);
+    lv_label_set_text(milestone, pix::config::kMilestoneName);
+    lv_obj_set_style_text_color(milestone, lv_color_hex(0x00D1FF), LV_PART_MAIN);
+    lv_obj_align(milestone, LV_ALIGN_TOP_MID, 0, 78);
 
     statusLabel_ = lv_label_create(screen);
-    lv_label_set_text(statusLabel_, "LVGL touch driver OK");
-    lv_obj_set_style_text_color(statusLabel_, lv_color_hex(0x00D1FF), LV_PART_MAIN);
-    lv_obj_align(statusLabel_, LV_ALIGN_CENTER, 0, -20);
+    lv_label_set_text(statusLabel_, "LVGL display + touch OK");
+    lv_obj_set_style_text_color(statusLabel_, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
+    lv_obj_align(statusLabel_, LV_ALIGN_CENTER, 0, -15);
 
     lv_obj_t* button = lv_btn_create(screen);
     lv_obj_set_size(button, 150, 45);
-    lv_obj_align(button, LV_ALIGN_CENTER, 0, 45);
+    lv_obj_align(button, LV_ALIGN_CENTER, 0, 50);
     lv_obj_add_event_cb(button, buttonEventCallback, LV_EVENT_CLICKED, this);
 
     lv_obj_t* buttonLabel = lv_label_create(button);
