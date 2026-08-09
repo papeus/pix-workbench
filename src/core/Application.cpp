@@ -13,6 +13,7 @@ constexpr uint32_t kHeartbeatIntervalMs = 1000;
 constexpr uint32_t kTouchLogIntervalMs = 150;
 
 constexpr bool kDrawTouchMarkers = false;
+constexpr bool kLogRawTouch = false;
 
 // Keep enabled during display development.
 // Later this will be disabled for normal product-like startup.
@@ -60,22 +61,25 @@ void Application::update()
 
     gui_.update();
 
-    pix::hal::TouchPoint touchPoint;
-
-    if (display_.readTouch(touchPoint))
+    if (kLogRawTouch)
     {
-        if (currentTimeMs - lastTouchLogTimeMs >= kTouchLogIntervalMs)
+        pix::hal::TouchPoint touchPoint;
+
+        if (display_.readTouch(touchPoint))
         {
-            lastTouchLogTimeMs = currentTimeMs;
-
-            Serial.printf(
-                "Touch: x=%ld y=%ld\n",
-                static_cast<long>(touchPoint.x),
-                static_cast<long>(touchPoint.y));
-
-            if (kDrawTouchMarkers)
+            if (currentTimeMs - lastTouchLogTimeMs >= kTouchLogIntervalMs)
             {
-                display_.drawTouchMarker(touchPoint);
+                lastTouchLogTimeMs = currentTimeMs;
+
+                Serial.printf(
+                    "Touch: x=%ld y=%ld\n",
+                    static_cast<long>(touchPoint.x),
+                    static_cast<long>(touchPoint.y));
+
+                if (kDrawTouchMarkers)
+                {
+                    display_.drawTouchMarker(touchPoint);
+                }
             }
         }
     }
