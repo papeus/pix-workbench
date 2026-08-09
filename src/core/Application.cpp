@@ -12,7 +12,8 @@ constexpr uint32_t kStartupDelayMs = 500;
 constexpr uint32_t kHeartbeatIntervalMs = 1000;
 constexpr uint32_t kTouchLogIntervalMs = 150;
 
-constexpr bool kDrawTouchMarkers = true;
+constexpr bool kDrawTouchMarkers = false;
+constexpr bool kLogRawTouch = false;
 
 // Keep enabled during display development.
 // Later this will be disabled for normal product-like startup.
@@ -49,32 +50,39 @@ void Application::begin()
 
     display_.showSplashScreen();
 
-    Serial.println("Display HAL cleanup completed");
+    gui_.begin(display_);
+
+    Serial.println("LVGL runtime started");
 }
 
 void Application::update()
 {
     const uint32_t currentTimeMs = millis();
 
-    pix::hal::TouchPoint touchPoint;
+    gui_.update();
 
-if (display_.readTouch(touchPoint))
-{
-    if (currentTimeMs - lastTouchLogTimeMs >= kTouchLogIntervalMs)
+    if (kLogRawTouch)
     {
-        lastTouchLogTimeMs = currentTimeMs;
+        pix::hal::TouchPoint touchPoint;
 
-        Serial.printf(
-            "Touch: x=%ld y=%ld\n",
-            static_cast<long>(touchPoint.x),
-            static_cast<long>(touchPoint.y));
-
-        if (kDrawTouchMarkers)
+        if (display_.readTouch(touchPoint))
         {
-            display_.drawTouchMarker(touchPoint);
+            if (currentTimeMs - lastTouchLogTimeMs >= kTouchLogIntervalMs)
+            {
+                lastTouchLogTimeMs = currentTimeMs;
+
+                Serial.printf(
+                    "Touch: x=%ld y=%ld\n",
+                    static_cast<long>(touchPoint.x),
+                    static_cast<long>(touchPoint.y));
+
+                if (kDrawTouchMarkers)
+                {
+                    display_.drawTouchMarker(touchPoint);
+                }
+            }
         }
     }
-}
 
     if (currentTimeMs - lastHeartbeatTimeMs >= kHeartbeatIntervalMs)
     {

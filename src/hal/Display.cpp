@@ -88,6 +88,26 @@ void Display::drawTouchMarker(const TouchPoint& point)
         TFT_WHITE);
 }
 
+void Display::drawRgb565Bitmap(
+    const int32_t x,
+    const int32_t y,
+    const int32_t width,
+    const int32_t height,
+    const uint16_t* pixels)
+{
+    if (pixels == nullptr)
+    {
+        return;
+    }
+
+    if (width <= 0 || height <= 0)
+    {
+        return;
+    }
+
+    display_.pushImage(x, y, width, height, pixels);
+}
+
 void Display::runColorTest()
 {
     constexpr uint32_t kDelayMs = 700;

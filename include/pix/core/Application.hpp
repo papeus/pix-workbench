@@ -1,6 +1,7 @@
 #pragma once
 
 #include "pix/hal/Display.hpp"
+#include "pix/ui/Gui.hpp"
 
 namespace pix::core
 {
@@ -34,6 +35,7 @@ private:
     void printSystemInformation();
 
     pix::hal::Display display_;
+    pix::ui::Gui gui_;
 };
 
 } // namespace pix::core

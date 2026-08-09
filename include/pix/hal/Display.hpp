@@ -75,6 +75,18 @@ public:
      */
     void drawTouchMarker(const TouchPoint& point);
     
+    /**
+     * @brief Draw a RGB565 bitmap directly to the display.
+     *
+     * This method is used by LVGL flush callback to transfer rendered pixels
+     * to the physical LCD through the Display HAL.
+     */
+    void drawRgb565Bitmap(
+    int32_t x,
+    int32_t y,
+    int32_t width,
+    int32_t height,
+    const uint16_t* pixels);
     
     void runColorTest();
 
