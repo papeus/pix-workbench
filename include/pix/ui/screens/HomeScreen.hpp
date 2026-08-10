@@ -1,6 +1,6 @@
 #pragma once
 
-#include <cstdint>
+#include "pix/ui/screens/ScreenId.hpp"
 
 #include <lvgl.h>
 
@@ -10,14 +10,14 @@ namespace pix::ui::screens
 /**
  * @brief First PIX home screen.
  *
- * This screen is intentionally simple. Its job is to verify that PIX can show
- * a structured LVGL screen with several touchable actions.
- *
- * Real navigation will be added in a future milestone.
+ * HomeScreen owns the main menu layout. It does not perform navigation directly.
+ * Instead, it reports requested screen changes through a callback.
  */
 class HomeScreen
 {
 public:
+    using NavigationCallback = void (*)(ScreenId screenId, void* context);
+
     HomeScreen() = default;
     ~HomeScreen() = default;
 
@@ -25,18 +25,18 @@ public:
     HomeScreen& operator=(const HomeScreen&) = delete;
 
     /**
-     * @brief Create and load the home screen.
+     * @brief Create the home screen.
+     *
+     * @param navigationCallback Callback used to request screen navigation.
+     * @param navigationContext User context passed back to the callback.
+     *
+     * @return Created LVGL screen object.
      */
-    void create();
+    lv_obj_t* create(
+        NavigationCallback navigationCallback,
+        void* navigationContext);
 
 private:
-    enum class Action
-    {
-        Tools,
-        Notes,
-        Settings
-    };
-
     static void toolsButtonEventCallback(lv_event_t* event);
     static void notesButtonEventCallback(lv_event_t* event);
     static void settingsButtonEventCallback(lv_event_t* event);
@@ -47,14 +47,10 @@ private:
         int32_t yOffset,
         lv_event_cb_t eventCallback);
 
-    void handleAction(Action action);
+    void requestNavigation(ScreenId screenId);
 
-    const char* actionName(Action action) const;
-
-    lv_obj_t* screen_ = nullptr;
-    lv_obj_t* statusLabel_ = nullptr;
-
- 
+    NavigationCallback navigationCallback_ = nullptr;
+    void* navigationContext_ = nullptr;
 };
 
 } // namespace pix::ui::screens
