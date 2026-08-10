@@ -1,6 +1,8 @@
 #pragma once
 
 #include "pix/ui/screens/HomeScreen.hpp"
+#include "pix/ui/screens/PlaceholderScreen.hpp"
+#include "pix/ui/screens/ScreenId.hpp"
 
 #include <cstdint>
 
@@ -15,18 +17,11 @@ namespace pix::ui
 {
 
 /**
- * @brief LVGL runtime, display driver and touch input wrapper.
+ * @brief LVGL runtime, display driver, touch input and screen navigation wrapper.
  *
- * This class owns the LVGL lifecycle:
- * - initialization,
- * - tick updates,
- * - timer handling,
- * - display buffer,
- * - display flush callback,
- * - touch input callback.
- *
- * Screen layout is intentionally delegated to screen classes such as
- * HomeScreen.
+ * Gui owns the LVGL runtime and decides which screen is currently visible.
+ * Individual screens own only their layout and report navigation requests
+ * back to Gui through callbacks.
  */
 class Gui
 {
@@ -65,13 +60,21 @@ private:
         lv_indev_drv_t* driver,
         lv_indev_data_t* data);
 
+    static void navigationCallback(
+        pix::ui::screens::ScreenId screenId,
+        void* context);
+
     void flushDisplay(
         const lv_area_t* area,
         lv_color_t* colorMap);
 
     void readTouch(lv_indev_data_t* data);
 
-    void loadInitialScreen();
+    void navigateTo(pix::ui::screens::ScreenId screenId);
+
+    void loadScreen(lv_obj_t* screen);
+
+    const char* screenName(pix::ui::screens::ScreenId screenId) const;
 
     bool initialized_ = false;
     uint32_t lastTickTimeMs_ = 0;
@@ -87,7 +90,10 @@ private:
     lv_color_t drawBuffer1_[kDrawBufferPixels];
     lv_color_t drawBuffer2_[kDrawBufferPixels];
 
+    lv_obj_t* currentScreen_ = nullptr;
+
     pix::ui::screens::HomeScreen homeScreen_;
+    pix::ui::screens::PlaceholderScreen placeholderScreen_;
 };
 
 } // namespace pix::ui

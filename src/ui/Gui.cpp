@@ -41,13 +41,13 @@ void Gui::begin(pix::hal::Display& display)
 
     lv_indev_drv_register(&inputDriver_);
 
-    loadInitialScreen();
+    navigateTo(pix::ui::screens::ScreenId::Home);
 
     initialized_ = true;
     lastTickTimeMs_ = millis();
 
     Serial.printf(
-        "LVGL display and touch drivers registered: %ld x %ld\n",
+        "LVGL display, touch and navigation ready: %ld x %ld\n",
         static_cast<long>(display.width()),
         static_cast<long>(display.height()));
 }
@@ -99,6 +99,18 @@ void Gui::touchCallback(
     activeGui->readTouch(data);
 }
 
+void Gui::navigationCallback(
+    const pix::ui::screens::ScreenId screenId,
+    void* context)
+{
+    auto* gui = static_cast<Gui*>(context);
+
+    if (gui != nullptr)
+    {
+        gui->navigateTo(screenId);
+    }
+}
+
 void Gui::flushDisplay(
     const lv_area_t* area,
     lv_color_t* colorMap)
@@ -146,9 +158,89 @@ void Gui::readTouch(lv_indev_data_t* data)
     data->state = LV_INDEV_STATE_REL;
 }
 
-void Gui::loadInitialScreen()
+void Gui::navigateTo(const pix::ui::screens::ScreenId screenId)
 {
-    homeScreen_.create();
+    lv_obj_t* nextScreen = nullptr;
+
+    switch (screenId)
+    {
+    case pix::ui::screens::ScreenId::Home:
+        nextScreen = homeScreen_.create(navigationCallback, this);
+        break;
+
+    case pix::ui::screens::ScreenId::Tools:
+        nextScreen = placeholderScreen_.create(
+            "Tools",
+            "Engineering tools coming soon",
+            navigationCallback,
+            this);
+        break;
+
+    case pix::ui::screens::ScreenId::Notes:
+        nextScreen = placeholderScreen_.create(
+            "Notes",
+            "Notes module coming soon",
+            navigationCallback,
+            this);
+        break;
+
+    case pix::ui::screens::ScreenId::Settings:
+        nextScreen = placeholderScreen_.create(
+            "Settings",
+            "Settings module coming soon",
+            navigationCallback,
+            this);
+        break;
+
+    default:
+        nextScreen = homeScreen_.create(navigationCallback, this);
+        break;
+    }
+
+    loadScreen(nextScreen);
+
+    Serial.printf("Navigation: %s\n", screenName(screenId));
+}
+
+void Gui::loadScreen(lv_obj_t* screen)
+{
+    if (screen == nullptr)
+    {
+        return;
+    }
+
+    lv_obj_t* previousScreen = currentScreen_;
+
+    currentScreen_ = screen;
+    lv_scr_load(currentScreen_);
+
+    // The previous screen is deleted asynchronously to avoid removing an object
+    // while LVGL might still be processing input or draw events from it.
+    if (previousScreen != nullptr)
+    {
+        lv_obj_del_async(previousScreen);
+    }
+}
+
+const char* Gui::screenName(const pix::ui::screens::ScreenId screenId) const
+{
+    switch (screenId)
+    {
+    case pix::ui::screens::ScreenId::Home:
+        return "Home";
+
+    case pix::ui::screens::ScreenId::Tools:
+        return "Tools";
+
+    case pix::ui::screens::ScreenId::Notes:
+        return "Notes";
+
+    case pix::ui::screens::ScreenId::Settings:
+        return "Settings";
+
+    default:
+        return "Unknown";
+    }
 }
 
 } // namespace pix::ui
