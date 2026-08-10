@@ -40,10 +40,10 @@ lv_obj_t* ToolsScreen::create(
     lv_obj_set_style_text_color(statusLabel_, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
     lv_obj_align(statusLabel_, LV_ALIGN_TOP_MID, 0, 95);
 
-    createButton(screen, "Ohm Law", -45, ohmLawButtonEventCallback);
-    createButton(screen, "Resistor Code", 0, resistorCodeButtonEventCallback);
-    createButton(screen, "GPIO Helper", 45, gpioHelperButtonEventCallback);
-    createButton(screen, "Back", 100, backButtonEventCallback);
+    createButton(screen, "Ohm Law", -25, ohmLawButtonEventCallback);
+    createButton(screen, "Resistor Code", 20, resistorCodeButtonEventCallback);
+    createButton(screen, "GPIO Helper", 65, gpioHelperButtonEventCallback);
+    createButton(screen, "Back", 120, backButtonEventCallback);
 
     Serial.println("Tools screen created");
 

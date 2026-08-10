@@ -169,11 +169,7 @@ void Gui::navigateTo(const pix::ui::screens::ScreenId screenId)
         break;
 
     case pix::ui::screens::ScreenId::Tools:
-        nextScreen = placeholderScreen_.create(
-            "Tools",
-            "Engineering tools coming soon",
-            navigationCallback,
-            this);
+        nextScreen = toolsScreen_.create(navigationCallback, this);
         break;
 
     case pix::ui::screens::ScreenId::Notes:

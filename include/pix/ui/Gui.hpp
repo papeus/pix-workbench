@@ -3,6 +3,7 @@
 #include "pix/ui/screens/HomeScreen.hpp"
 #include "pix/ui/screens/PlaceholderScreen.hpp"
 #include "pix/ui/screens/ScreenId.hpp"
+#include "pix/ui/screens/ToolsScreen.hpp"
 
 #include <cstdint>
 
@@ -94,6 +95,7 @@ private:
 
     pix::ui::screens::HomeScreen homeScreen_;
     pix::ui::screens::PlaceholderScreen placeholderScreen_;
+    pix::ui::screens::ToolsScreen toolsScreen_;
 };
 
 } // namespace pix::ui
