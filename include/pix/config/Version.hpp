@@ -15,10 +15,11 @@ constexpr const char* kProjectName = "PIX Workbench";
  *
  * The "-dev" suffix means this is not a stable release yet.
  */
-constexpr const char* kFirmwareVersion = "0.9.0-dev";
+constexpr const char* kFirmwareVersion = "0.10.0-dev";
 
 /**
  * @brief Current development milestone.
  */
-constexpr const char* kMilestoneName = "M09 Tools Screen Foundation";
+constexpr const char* kMilestoneName = "M10 Ohm Law Calculator";
+
 } // namespace pix::config
