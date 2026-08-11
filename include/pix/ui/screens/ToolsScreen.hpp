@@ -60,6 +60,8 @@ private:
 
     void handleToolSelected(ToolId toolId);
 
+    void requestNavigation(ScreenId screenId);
+    
     void requestBack();
 
     const char* toolName(ToolId toolId) const;

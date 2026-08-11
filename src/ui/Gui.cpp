@@ -172,6 +172,10 @@ void Gui::navigateTo(const pix::ui::screens::ScreenId screenId)
         nextScreen = toolsScreen_.create(navigationCallback, this);
         break;
 
+    case pix::ui::screens::ScreenId::OhmLawCalculator:
+        nextScreen = ohmLawCalculatorScreen_.create(navigationCallback, this);
+        break;
+
     case pix::ui::screens::ScreenId::Notes:
         nextScreen = placeholderScreen_.create(
             "Notes",
@@ -233,6 +237,9 @@ const char* Gui::screenName(const pix::ui::screens::ScreenId screenId) const
 
     case pix::ui::screens::ScreenId::Settings:
         return "Settings";
+    
+    case pix::ui::screens::ScreenId::OhmLawCalculator:
+        return "Ohm Law Calculator";
 
     default:
         return "Unknown";

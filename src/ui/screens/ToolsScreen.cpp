@@ -83,7 +83,10 @@ void ToolsScreen::ohmLawButtonEventCallback(lv_event_t* event)
 
     if (screen != nullptr)
     {
-        screen->handleToolSelected(ToolId::OhmLaw);
+        // Ohm Law is now a real screen, so pressing this button no longer only
+        // updates the local status label. It requests navigation to the
+        // calculator screen.
+        screen->requestNavigation(ScreenId::OhmLawCalculator);
     }
 }
 
@@ -145,6 +148,14 @@ void ToolsScreen::handleToolSelected(const ToolId toolId)
     }
 
     Serial.printf("Tool selected: %s\n", selectedToolName);
+}
+
+void ToolsScreen::requestNavigation(const ScreenId screenId)
+{
+    if (navigationCallback_ != nullptr)
+    {
+        navigationCallback_(screenId, navigationContext_);
+    }
 }
 
 void ToolsScreen::requestBack()

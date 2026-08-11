@@ -66,6 +66,16 @@ private:
     NavigationCallback navigationCallback_ = nullptr;
     void* navigationContext_ = nullptr;
 
+
+    /**
+     * @brief Label showing demo input values used by the selected calculation.
+     *
+     * In M10 the calculator does not have user input yet, so each button uses fixed
+     * demo values. This label explains which values were used for the visible
+     * result.
+     */
+    lv_obj_t* demoLabel_ = nullptr;
+
     /**
      * @brief Label updated after pressing calculation buttons.
      *

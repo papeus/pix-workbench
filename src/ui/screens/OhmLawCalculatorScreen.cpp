@@ -77,20 +77,27 @@ lv_obj_t* OhmLawCalculatorScreen::create(
     lv_obj_set_style_text_color(formula, lv_color_hex(0x00D1FF), LV_PART_MAIN);
     lv_obj_align(formula, LV_ALIGN_TOP_MID, 0, 62);
 
-    lv_obj_t* hint = lv_label_create(screen);
-    lv_label_set_text(hint, "Demo values");
-    lv_obj_set_style_text_color(hint, lv_color_hex(0xAAB7C4), LV_PART_MAIN);
-    lv_obj_align(hint, LV_ALIGN_TOP_MID, 0, 84);
+    demoLabel_ = lv_label_create(screen);
+    lv_label_set_text(demoLabel_, "Demo: select calculation");
+    lv_obj_set_style_text_color(demoLabel_, lv_color_hex(0xAAB7C4), LV_PART_MAIN);
+
+    // This label shows the input values used by the selected demo calculation.
+    // It replaces the old static "Demo values" text, because a static label was
+    // confusing: it looked like it should change, but it never did.
+    lv_obj_align(demoLabel_, LV_ALIGN_TOP_MID, 0, 84);
 
     resultLabel_ = lv_label_create(screen);
     lv_label_set_text(resultLabel_, "Result: press button");
     lv_obj_set_style_text_color(resultLabel_, lv_color_hex(0xFFFFFF), LV_PART_MAIN);
+
+    // The result label is placed below the demo input label.
+    // On the CYD screen we keep both labels short to avoid overlapping buttons.
     lv_obj_align(resultLabel_, LV_ALIGN_TOP_MID, 0, 106);
 
-    createButton(screen, "Calc Voltage", -35, calculateVoltageButtonEventCallback);
-    createButton(screen, "Calc Current", 10, calculateCurrentButtonEventCallback);
-    createButton(screen, "Calc Resist.", 55, calculateResistanceButtonEventCallback);
-    createButton(screen, "Back", 105, backButtonEventCallback);
+    createButton(screen, "Calc Voltage", -28, calculateVoltageButtonEventCallback);
+    createButton(screen, "Calc Current", 18, calculateCurrentButtonEventCallback);
+    createButton(screen, "Calc Resist.", 64, calculateResistanceButtonEventCallback);
+    createButton(screen, "Back", 110, backButtonEventCallback);
 
     Serial.println("Ohm Law calculator screen created");
 
@@ -188,11 +195,18 @@ void OhmLawCalculatorScreen::showVoltageResult()
         kDemoCurrentA,
         kDemoResistanceOhm);
 
+    if (demoLabel_ != nullptr)
+    {
+        // Show the exact demo inputs used for this calculation.
+        // 0.02 A is shown as 20 mA because it is easier to read on the device.
+        lv_label_set_text(demoLabel_, "Demo: I=20mA R=330ohm");
+    }
+
     if (resultLabel_ != nullptr)
     {
         lv_label_set_text_fmt(
             resultLabel_,
-            "V = %.2f V",
+            "Result: V=%.2fV",
             voltageV);
     }
 
@@ -207,11 +221,16 @@ void OhmLawCalculatorScreen::showCurrentResult()
         kDemoVoltageV,
         kDemoCurrentResistanceOhm);
 
+    if (demoLabel_ != nullptr)
+    {
+        lv_label_set_text(demoLabel_, "Demo: V=5V R=1000ohm");
+    }
+
     if (resultLabel_ != nullptr)
     {
         lv_label_set_text_fmt(
             resultLabel_,
-            "I = %.3f A",
+            "Result: I=%.3fA",
             currentA);
     }
 
